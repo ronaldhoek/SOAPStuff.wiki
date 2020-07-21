@@ -10,7 +10,15 @@ From there on it's no different than creating other 'remotable' classes:
   end;
 ```
 
-## Client use
+# Commonly used headers
+One of the most commonly used headers is the WS-Security header (https://en.wikipedia.org/wiki/WS-Security).
+SW-Sec has multiple different implementations, depending on which information to need/want to send.
+
+I've created different versions for the Username/password implementation:
+* WSSecurity200306.pas
+* WSSecurity200401.pas
+
+# Client use
 SOAP Headers are NOT automatically created by the WDSL importer of Delphi.
 Therefore you need to manually create then AND then know how to attach them to your request before sending the request.
 
@@ -32,5 +40,5 @@ As an alternative to using the header only for one request, you can instruct the
   (Webservice as ISOAPHeaders).OwnsSentHeaders := True;
 ```
 
-## Server use
+# Server use
 <todo>
