@@ -5,7 +5,7 @@ Currently, this is a work in progress and only a small number of features have b
 
 
 # SOAP Headers
-SOAP Headers are also inheriting from `TRemotable` but you need use `TSOAPHeader` as base class, which is locate in `Soap.InvokeRegistry`.
+SOAP Headers are also inheriting from `TRemotable` but you need to use `TSOAPHeader` as a base class, which is located in `Soap.InvokeRegistry`.
 From there on it's no different than creating other 'remotable' classes:
 
 ```Delphi
@@ -19,9 +19,9 @@ From there on it's no different than creating other 'remotable' classes:
 
 ## Client use
 SOAP Headers are NOT automatically created by the WDSL importer of Delphi.
-Therefor you need to manually create then AND then know how to attach them to your request before sending the request.
+Therefore you need to manually create then AND then know how to attach them to your request before sending the request.
 
-To attach a SOAP header you need to access the SOAP header interface `ISOAPHeaders` which is also locate in `Soap.InvokeRegistry`.
+To attach a SOAP header you need to access the SOAP header interface `ISOAPHeaders` which is also located in `Soap.InvokeRegistry`.
 
 To add a header use the folowing code:
 ```Delphi
@@ -31,10 +31,10 @@ To add a header use the folowing code:
   resp := Webservice.DoSomeRequest(...);
 ```
 
-Please note, just like regulare remotable you need to manage the lieftime of the SOAP Header.
-When needing to make multiple request using the same header, you can keep the header object and attach it **before sending each request**.
+Please note, just like regular remotable you need to manage the lifetime of the SOAP Header.
+When needing to make multiple requests using the same header, you can keep the header object and attach it **before sending each request**.
 
-As an alternative to using the header only for one request, you can instrcut the serviec to 'own' the header and let it free the header once the reqquest has been made:
+As an alternative to using the header only for one request, you can instruct the service to 'own' the header and let it free the header once the request has been made:
 ```Delphi
   (Webservice as ISOAPHeaders).OwnsSentHeaders := True;
 ```
